@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle,#000,#020024);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  z-index:2;
+}
+
+h1{
+  font-size:2.2em;
+}
+
+#name{
+  font-size:2.5em;
+  color:#ff4d6d;
+  margin-bottom:20px;
+  animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff4d6d;}
+  to{ text-shadow:0 0 30px #ff9aa2;}
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  cursor:pointer;
+  position:relative;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#444;
+  color:white;
+  position:absolute;
+}
+
+.flower{
+  position:absolute;
+  top:-50px;
+  font-size:24px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:sparkle 2s infinite;
+}
+
+@keyframes sparkle{
+  to{
+    transform:translateY(-100vh);
+    opacity:0;
+  }
+}
+
+#yesPage{
+  display:none;
+}
+
+img{
+  width:220px;
+  border-radius:20px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <div id="name"></div>
+  <h1>Will you marry me? 💍❤️</h1>
+  <button id="yes" onclick="yesClicked()">YES ❤️</button>
+  <button id="no">NO 😅</button>
+</div>
+
+<div class="container" id="yesPage">
+  <h1>You made me the happiest person 🥹❤️</h1>
+  <h2>I love you forever 💕</h2>
+  <img src="https://i.imgur.com/4AiXzf8.jpeg">
+</div>
+
+<script>
+// ---- NAME ANIMATION ----
+const nameText = "AMMUUU😘❤️";
+let i=0;
+const nameDiv=document.getElementById("name");
+setInterval(()=>{
+  if(i<nameText.length){
+    nameDiv.innerHTML+=nameText[i];
+    i++;
+  }
+},150);
+
+// ---- NO BUTTON RUN AWAY ----
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("touchstart",move);
+noBtn.addEventListener("mouseover",move);
+
+function move(){
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+}
+
+// ---- YES CLICK ----
+function yesClicked(){
+  document.getElementById("main").style.display="none";
+  document.getElementById("yesPage").style.display="block";
+
+  // sparkles
+  for(let i=0;i<50;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top="100vh";
+    s.style.animationDuration=(1+Math.random()*2)+"s";
+    document.body.appendChild(s);
+  }
+}
+
+// ---- FLOWER RAIN ----
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML="🌸";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),7000);
+},300);
+</script>
+
+</body>
+</html>
